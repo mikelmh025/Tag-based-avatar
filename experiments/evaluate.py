@@ -6,7 +6,7 @@ from pathlib import Path
 import torch
 from match import SCHEMA, catalog
 from neural import Predictor, decode, distances
-from finetune import Photos, load, normalize
+from experiments.finetune import Photos, load, normalize
 
 
 def metrics(pred, truth, assets):

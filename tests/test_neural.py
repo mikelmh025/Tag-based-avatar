@@ -7,7 +7,7 @@ import unittest
 class PredictionTests(unittest.TestCase):
     def test_exact_and_displaced_match(self):
         import torch
-        from evaluate import metrics
+        from experiments.evaluate import metrics
         a = torch.zeros((1, 9))
         b = a.clone()
         b[0, 5] = 1
@@ -20,7 +20,7 @@ class PredictionTests(unittest.TestCase):
     def test_legacy_scale(self):
         from tempfile import TemporaryDirectory
         from pathlib import Path
-        from finetune import Photos
+        from experiments.finetune import Photos
         from match import SCHEMA
         with TemporaryDirectory() as folder:
             path = Path(folder)/"labels.csv"

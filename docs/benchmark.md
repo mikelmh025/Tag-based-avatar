@@ -1,6 +1,8 @@
+[Overview](../README.md) · [Training](training.md) · [Tag dictionary](catalog.md)
+
 # Comparing direct classification with tag prediction
 
-Both models start from the same ImageNet ResNet-50 and see 14,610 training rows. They use the [eight-epoch recipe](../README.md#rebuild-the-eight-epoch-run), seed 42, and the final checkpoint. Direct learns a 517-way classifier with cross entropy. Its target is the lowest-cost catalog item given the training tags, breaking ties by collection and numeric item. Tag predicts nine attributes and ranks the same gallery by symbolic distance.
+Both models start from the same ImageNet ResNet-50 and see 14,610 training rows. They use the [eight-epoch recipe](training.md#rebuild-the-eight-epoch-run), seed 42, and the final checkpoint. Direct learns a 517-way classifier with cross entropy. Its target is the lowest-cost catalog item given the training tags, breaking ties by collection and numeric item. Tag predicts nine attributes and ranks the same gallery by symbolic distance.
 
 ## Retrieval
 
@@ -11,9 +13,9 @@ Both models start from the same ImageNet ResNet-50 and see 14,610 training rows.
 | Test, 204 | Direct | 26.96% | 58.33% | 2.426 | 3.081 |
 | Test, 204 | Tag | 22.06% | 39.22% | 2.184 | 2.354 |
 
-Direct more frequently retrieves an optimal reference item. Tag returns a set of hairstyles with smaller average mismatches. A hit accepts any item within 0.00001 of the minimum cost given the annotated photo tags. Cost compares each **selected asset** with those tags. The [validation table](validation.csv) instead measures errors in the predicted tags before retrieval.
+Direct more frequently retrieves an optimal reference item. Tag returns a set of hairstyles with smaller average mismatches. A hit accepts any item within 0.00001 of the minimum cost given the annotated photo tags. Cost compares each **selected asset** with those tags. The [validation table](results/validation.csv) instead measures errors in the predicted tags before retrieval.
 
-The original 204 test photos were kept out of fitting and checkpoint selection. We found no training file matches, training thumbnail matches or within-test thumbnail repeats using [the audit](../audit.py). This check does not guarantee distinct identities. The recovered gallery, tag aggregation and training schedule differ from the historical experiment. This is a single-seed reconstruction.
+The original 204 test photos were kept out of fitting and checkpoint selection. We found no training file matches, training thumbnail matches or within-test thumbnail repeats using [the audit](../experiments/audit.py). This check does not guarantee distinct identities. The recovered gallery, tag aggregation and training schedule differ from the historical experiment. This is a single-seed reconstruction.
 
 The table uses PyTorch 2.3 on RTX 6000 Ada with the default cuDNN TF32 setting. Two CUDA passes produced identical test pairs. Recomputing on CPU changed 2 of 204 Tag choices and 3 of 204 Direct choices. The judge always sees the original CUDA choices.
 
@@ -21,7 +23,7 @@ The table uses PyTorch 2.3 on RTX 6000 Ada with the default cuDNN TF32 setting. 
 
 The two judges were sensitive to presentation order. On nearly half of the 143 pairs with different predictions, swapping the options changed the verdict. We report these trials separately from the original paper’s human evaluation.
 
-We use [Muse Glimmer 1.5 30B](https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B) with INT4 Q4_K weights and an INT4 vision projector, plus Qwen4 35B A3B with UD-Q4_K_M weights and an F16 vision projector. Both ran locally on the same GPU model with the same inputs. Each request contains a reference portrait and unlabeled avatar images, with no filenames, method names, reference tags or model scores. Images are padded to 256 × 256 on white. The [prompts](../local_judge.py) direct attention to hairstyle alone. Temperature is zero. These scores describe two automated judges. They cannot establish human preference or reproduce the paper’s human study.
+We use [Muse Glimmer 1.5 30B](https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B) with INT4 Q4_K weights and an INT4 vision projector, plus Qwen4 35B A3B with UD-Q4_K_M weights and an F16 vision projector. Both ran locally on the same GPU model with the same inputs. Each request contains a reference portrait and unlabeled avatar images, with no filenames, method names, reference tags or model scores. Images are padded to 256 × 256 on white. The [prompts](../experiments/judges/local_judge.py) direct attention to hairstyle alone. Temperature is zero. These scores describe two automated judges. They cannot establish human preference or reproduce the paper’s human study.
 
 ### Four-way matching
 
@@ -49,15 +51,15 @@ For the 143 different predictions, the judge sees both candidates twice, once in
 
 Only **41 of 143** pairs produced a stable winner from both judges. They agreed on 35 (19 Direct and 16 Tag) and disagreed on six. The 35 agreements cover a small subset of the comparisons. The results provide little basis for declaring an overall winner.
 
-[Paired results](judges.json) include the order counts. In each two-letter key, the first vote shows Tag first, the second shows Direct first. A and B denote the first and second candidates, T denotes a tie. For [Muse](muse.json) we used two local workers with separate servers on identical GPU models, retaining shuffled indices 0–119 from one and 120–203 from the other. Qwen4 evaluated the same shuffled rows on a single server. Every photo contributes once per judge.
+[Paired results](results/judges.json) include the order counts. In each two-letter key, the first vote shows Tag first, the second shows Direct first. A and B denote the first and second candidates, T denotes a tie. For [Muse](results/muse.json) we used two local workers with separate servers on identical GPU models, retaining shuffled indices 0–119 from one and 120–203 from the other. Qwen4 evaluated the same shuffled rows on a single server. Every photo contributes once per judge.
 
 ## Reproduce locally
 
-Use your own licensed portraits, manifests and candidate renders. Paths in the manifests follow the [training instructions](../README.md#train-with-your-own-images). The commands assume the six-level human side-length encoding and an audited test manifest. For each key in [the catalog](../catalog.csv), provide one image at `gallery/<collection>/<item>.png` or its JPEG equivalent. The recovered archive uses **one-based positions in lexicographically sorted label filenames** within each collection, including gaps for excluded items. Verify tag alignment before evaluating.
+Use your own licensed portraits, manifests and candidate renders. Paths in the manifests follow the [training instructions](training.md#train-with-your-own-images). The commands assume the six-level human side-length encoding and an audited test manifest. For each key in [the catalog](../catalog.csv), provide one image at `gallery/<collection>/<item>.png` or its JPEG equivalent. The recovered archive uses **one-based positions in lexicographically sorted label filenames** within each collection, including gaps for excluded items. Verify tag alignment before evaluating.
 
 ```bash
-python finetune.py train.csv --six-level-side --direct
-python compare.py holdout.csv --six-level-side --pairs runs/test-pairs.csv
+python -m experiments.finetune train.csv --six-level-side --direct
+python -m experiments.compare holdout.csv --six-level-side --pairs runs/test-pairs.csv
 ```
 
 The comparison loads the two epoch-08 checkpoints under `runs/nesy` and `runs/direct`. The released tag weights can also be passed with `--tags model.safetensors`. Keep the pairs CSV private. It contains local image paths. To reproduce the judge, start a local llama.cpp server with vision and JSON schema support. We used build b13589 with a Muse parser fix that skips the optional analysis prefix when reasoning is disabled.
@@ -78,7 +80,7 @@ if (!inputs.enable_thinking) { return start + response_format; }
 From a second terminal on the same machine, run the judge. It connects only to IPv4 loopback, ignores HTTP proxies and refuses redirects. Results stream to a new file, one row per portrait. Use a fresh output path for each run.
 
 ```bash
-python local_judge.py runs/test-pairs.csv gallery --workers 4 --out runs/muse-204.jsonl
+python -m experiments.judges.local_judge runs/test-pairs.csv gallery --workers 4 --out runs/muse-204.jsonl
 ```
 
 ### Repeat with Qwen4
@@ -92,9 +94,9 @@ llama-server -m Qwen4-35B-A3B-UD-Q4_K_M-00001-of-00002.gguf \
 ```
 
 ```bash
-python local_judge.py runs/test-pairs.csv gallery --workers 4 --port 39253 \
+python -m experiments.judges.local_judge runs/test-pairs.csv gallery --workers 4 --port 39253 \
   --model qwen4-35b-a3b --out runs/qwen-204.jsonl
-python judge_agreement.py runs/muse-204.jsonl runs/qwen-204.jsonl
+python -m experiments.judges.judge_agreement runs/muse-204.jsonl runs/qwen-204.jsonl
 ```
 
 The comparison checks row indices, target positions and the identical-prediction mask. The logs contain no image IDs, so they cannot detect arbitrary substitutions of portraits. Only compare runs generated from the same inputs.

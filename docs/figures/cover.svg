@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1240" height="348" viewBox="0 0 1240 348" role="img" aria-labelledby="title">
+<title id="title">Interpretable avatar creation · NeSy 2025 · Nine editable tags and 517 hairstyles</title>
+<defs>
+ <pattern id="stripes" width="10" height="15" patternUnits="userSpaceOnUse"><rect width="10" height="15" fill="#397780"/><rect width="10" height="5" fill="#f5edda"/></pattern>
+ <pattern id="knit" width="8" height="8" patternUnits="userSpaceOnUse"><rect width="8" height="8" fill="#e5a749"/><path d="M0 0L4 5 8 0" stroke="#c78535" fill="none" stroke-width="1.4"/></pattern>
+ <pattern id="dots" width="17" height="17" patternUnits="userSpaceOnUse"><rect width="17" height="17" fill="#456a82"/><circle cx="8" cy="8" r="2.2" fill="#f8e4c5"/></pattern>
+ <g id="eyes" fill="#202e37" stroke="#202e37" stroke-linecap="round">
+  <path d="M-36 119q9-6 18-2m36 0q9-4 18 2" fill="none" stroke-width="3.3"/>
+  <ellipse cx="-25" cy="133" rx="3.1" ry="5.2"/><ellipse cx="25" cy="133" rx="3.1" ry="5.2"/>
+  <path d="M0 133l-4 15 6 1m-12 11q10 8 20-1" fill="none" stroke-width="2.1"/>
+ </g>
+ <g id="plait" stroke="#1b303b" stroke-width="2.4" fill="#293f4d">
+  <path d="M0 0q20 9 5 22Q-12 18 0 0Z" transform="translate(0 64)"/>
+  <path d="M-3 15Q-23 12-12 0Q-2-11 7 3L-3 15m0 0Q8 9 9 2q11 15-9 22m0 0q-7-8-13-10-5 11 10 18m0 0Q8 27 10 20q9 14-10 21m0 0q-6-7-12-9-4 11 10 18m0 0Q6 45 9 38q8 14-7 21m0 0-10-10q-6 12 8 18"/>
+  <rect x="-7" y="63" width="16" height="7" rx="3" fill="#dba341"/>
+ </g>
+</defs>
+<rect width="1240" height="348" rx="18" fill="#f5f2e9"/>
+<g fill="#1c3544" font-family="Georgia,serif">
+ <text x="55" y="68" font-family="Arial,sans-serif" letter-spacing="3" fill="#a24c33" font-size="18" font-weight="bold">NESY 2025  /  PMLR 284</text>
+ <text x="51" y="152" font-size="74" letter-spacing="-3">Interpretable</text>
+ <text x="51" y="226" font-size="74" letter-spacing="-3">avatar creation</text>
+ <text x="55" y="292" font-family="Arial,sans-serif" fill="#455968" font-size="23">9 editable tags  ·  517 hairstyles  ·  6 collections</text>
+</g>
+<g transform="translate(594 19) scale(.94)">
+<g stroke-linecap="round" stroke-linejoin="round" stroke="#1e3543" stroke-width="2.6">
+<g transform="translate(112 7)">
+ <circle cx="0" cy="141" r="101" fill="#e5dacc" stroke="none"/>
+ <path fill="#9c4330" d="M-72 197C-85 171-81 77-54 58Q-28 35 0 41C36 32 75 71 74 116Q74 172 83 193Q63 212 0 210Q-48 211-72 197Z"/>
+ <path fill="#713a30" stroke="none" d="M-55 117L0 77 54 112 61 202Q0 219-61 200Z"/>
+ <path fill="url(#dots)" d="M-97 255Q-91 219-55 212L-21 200H21L55 212Q90 219 97 255Z"/>
+ <path fill="#f7c599" d="M-18 171V199L-32 206Q0 245 32 206L18 199V171Z"/>
+ <path fill="#d68e6e" stroke="none" d="M-16 180H16V193L-16 201Z"/>
+ <path fill="#ffcfaa" d="M-54 112Q-55 155-35 174Q-1 206 34 174Q54 155 54 112L40 75H-40Z"/>
+ <path fill="#c56543" d="M0 54Q-9 103-54 113Q-62 151-54 186Q-77 146-67 95Q-56 39 0 41Q58 35 68 99Q75 143 56 185Q65 142 52 110Q11 98 0 54Z"/>
+ <path fill="none" stroke="#f29f68" stroke-width="2.2" d="M-11 52Q-24 91-51 100M8 50Q18 84 46 96M-26 57Q-34 77-50 88M23 58Q32 75 45 82"/>
+ <g fill="#db846d" stroke="none"><ellipse cx="-34" cy="150" rx="10" ry="5"/><ellipse cx="34" cy="150" rx="10" ry="5"/></g>
+ <use xlink:href="#eyes"/>
+ <g stroke="#864f28" fill="#efb954"><circle cx="-52" cy="165" r="6"/><circle cx="52" cy="165" r="6"/></g>
+ <path d="M-25 200L0 219-21 236-44 210ZM25 200L0 219 21 236 44 210Z" fill="#fcf2dd"/>
+ <path d="M0 220V254M-67 239V254M67 239V254" fill="none"/>
+</g>
+<g transform="translate(330 7)">
+ <circle cx="0" cy="141" r="101" fill="#c6dbd8" stroke="none"/>
+ <path fill="url(#knit)" d="M-98 255Q-94 220-58 213L-25 202H25L58 213Q94 220 98 255Z"/>
+ <path fill="#a96346" d="M-21 174V205L-33 209Q0 242 33 209L21 205V174Z"/>
+ <path d="M-19 181L19 182V195L-19 205Z" fill="#854733" stroke="none"/>
+ <path fill="#eab961" d="M-35 206Q0 238 35 206L43 212Q0 250-43 212Z"/>
+ <path d="M-67 239L-65 254M67 239L65 254" fill="none"/>
+ <path fill="#b87551" d="M-57 121Q-77 113-67 141Q-63 150-55 149Q-47 190 0 194Q47 190 55 149Q63 150 67 141Q77 113 57 121L49 69H-49Z"/>
+ <path fill="#263745" d="M-56 123Q-76 116-68 102Q-87 91-73 74Q-79 54-57 53Q-54 31-34 37Q-20 16-1 29Q15 9 33 31Q56 27 58 48Q81 48 73 72Q88 86 72 100Q79 118 56 124L51 100Q35 110 24 95Q7 111-9 95Q-26 109-40 94Q-48 105-54 104Z"/>
+ <path stroke="#566670" stroke-width="3" fill="none" d="M-59 74q0-15 15-12m8-10q8-14 22-5m5 29q-2-13 14-15m6-19q13-9 21 5M37 78q4-15 17-9m-90 15q6-12 17-5m67-27q10 0 12 10"/>
+ <use xlink:href="#eyes"/>
+ <g stroke-width="3.6" fill="none"><circle cx="-26" cy="134" r="18"/><circle cx="26" cy="134" r="18"/><path d="M-8 131Q0 126 8 131M-44 130L-57 125M44 130L57 125"/></g>
+ <path stroke="#d89d71" fill="none" d="M-39 149l5 2m68 0 5-2"/>
+</g>
+<g transform="translate(548 7)">
+ <circle cx="0" cy="141" r="101" fill="#eddbab" stroke="none"/>
+ <path fill="#203542" d="M-61 172Q-85 137-66 86Q-48 35-4 45Q46 25 65 81Q87 129 59 175L0 193Z"/>
+ <path fill="url(#stripes)" d="M-97 255Q-91 220-55 213L-24 204H24L55 213Q91 220 97 255Z"/>
+ <path fill="#ebb28c" d="M-18 176V201L-35 208Q0 250 35 208L18 201V176Z"/>
+ <path fill="#cc896e" stroke="none" d="M-16 180H16V196L-16 202Z"/>
+ <path fill="#f1ba97" d="M-53 112Q-58 162-30 180Q0 203 30 180Q58 162 53 112L38 73H-38Z"/>
+ <path fill="#354e5a" d="M-21 52Q-52 62-60 91L-52 122Q-49 99-20 78Q-3 110 55 115L67 120Q83 61 27 45Q2 38-21 52Z"/>
+ <path stroke="#698491" fill="none" d="M-12 62Q8 94 48 101M-1 56Q17 80 44 86M-32 67Q-43 74-48 89M19 56Q40 63 52 78"/>
+ <use xlink:href="#eyes"/>
+ <g stroke="none" fill="#a65947"><circle cx="-34" cy="145" r="1.6"/><circle cx="-27" cy="148" r="1.6"/><circle cx="-21" cy="145" r="1.6"/><circle cx="34" cy="145" r="1.6"/><circle cx="27" cy="148" r="1.6"/><circle cx="21" cy="145" r="1.6"/></g>
+ <use xlink:href="#plait" transform="translate(-57 151) rotate(8)"/><use xlink:href="#plait" transform="translate(57 151) scale(-1 1) rotate(8)"/>
+ <path d="M-30 206Q0 242 30 206" stroke="#29616a" stroke-width="7" fill="none"/>
+ <path d="M-21 55L-37 73" stroke="#edbd61" stroke-width="7"/>
+</g>
+</g>
+<g text-anchor="middle" font-family="Georgia,serif" font-size="21" fill="#1c3544">
+ <text x="112" y="296">Center part</text><text x="330" y="296">Short curls</text><text x="548" y="296">Twin braids</text>
+</g>
+</g>
+</svg>

@@ -8,19 +8,19 @@ from unittest.mock import patch
 @unittest.skipUnless(find_spec('PIL'), 'requires Pillow')
 class JudgeTests(unittest.TestCase):
     def test_order_and_ties(self):
-        from local_judge import preference
+        from experiments.judges.local_judge import preference
         for votes, winner in [('AB', 'tag'), ('BA', 'direct'), ('TT', 'tie'),
                               ('AA', 'inconsistent'), ('BB', 'inconsistent'),
                               ('TA', 'inconsistent'), ('BT', 'inconsistent')]:
             self.assertEqual(preference(*votes), winner)
 
     def test_shared_distractors(self):
-        from local_judge import trial
+        from experiments.judges.local_judge import trial
         assets = {key: key for key in 'abcde'}
         args = SimpleNamespace(port=1, model='mock')
         row = dict(image='reference', tag='a', direct='b')
-        with patch('local_judge.picture', side_effect=lambda path: path), \
-                patch('local_judge.ask', side_effect='ABCA') as ask:
+        with patch('experiments.judges.local_judge.picture', side_effect=lambda path: path), \
+                patch('experiments.judges.local_judge.ask', side_effect='ABCA') as ask:
             result = trial(2, row, assets, args)
             first, second, third, fourth = [call.args[-1] for call in ask.call_args_list]
             self.assertEqual(first, second[::-1])
@@ -32,11 +32,11 @@ class JudgeTests(unittest.TestCase):
             self.assertEqual(set(third)-{'a'}, set('cde'))
 
     def test_identical(self):
-        from local_judge import aggregate, trial
+        from experiments.judges.local_judge import aggregate, trial
         assets = {key: key for key in 'abcde'}
         row = dict(image='reference', tag='a', direct='a')
-        with patch('local_judge.picture', side_effect=lambda path: path), \
-                patch('local_judge.ask', return_value='D') as ask:
+        with patch('experiments.judges.local_judge.picture', side_effect=lambda path: path), \
+                patch('experiments.judges.local_judge.ask', return_value='D') as ask:
             result = trial(3, row, assets, SimpleNamespace(port=1, model='mock'))
             ask.assert_called_once()
             data = aggregate([result])
@@ -48,8 +48,8 @@ class JudgeTests(unittest.TestCase):
 class DirectTests(unittest.TestCase):
     def test_equal_cost_targets(self):
         import torch
-        from compare import summarize
-        from finetune import direct_targets
+        from experiments.compare import summarize
+        from experiments.finetune import direct_targets
         query = torch.zeros(1, 9)
         assets = torch.zeros(5, 9)
         assets[0, 5] = 1
@@ -62,7 +62,7 @@ class DirectTests(unittest.TestCase):
 @unittest.skipUnless(find_spec('PIL'), 'requires Pillow')
 class AgreementTests(unittest.TestCase):
     def test_only_common_decisions(self):
-        from judge_agreement import agreement
+        from experiments.judges.judge_agreement import agreement
         def rows(*winners):
             return [dict(index=i, preference=winner, target='ABCD'[i % 4])
                     for i, winner in enumerate(winners)]

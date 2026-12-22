@@ -3,7 +3,7 @@ import argparse
 import json
 from pathlib import Path
 
-from local_judge import aggregate, preference
+from experiments.judges.local_judge import aggregate, preference
 
 
 def read(path):

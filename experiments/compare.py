@@ -6,7 +6,7 @@ from pathlib import Path
 
 import torch
 
-from finetune import Photos, load, normalize
+from experiments.finetune import Photos, load, normalize
 from match import catalog
 from neural import DirectPredictor, decode, distances, load_model
 
