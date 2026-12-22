@@ -1,0 +1,79 @@
+{
+  "n": 204,
+  "preference": {
+    "tag": 29,
+    "inconsistent": 69,
+    "direct": 35,
+    "identical": 61,
+    "tie": 10
+  },
+  "tag_correct": 100,
+  "tag_positions": {
+    "A": 18,
+    "C": 67,
+    "D": 45,
+    "B": 74
+  },
+  "direct_correct": 102,
+  "direct_positions": {
+    "B": 79,
+    "C": 65,
+    "D": 43,
+    "A": 17
+  },
+  "paired_matching": {
+    "tag_only": 14,
+    "neither": 88,
+    "both": 86,
+    "direct_only": 16
+  },
+  "order_counts": {
+    "AA": 58,
+    "AB": 29,
+    "AT": 4,
+    "BA": 35,
+    "BB": 1,
+    "BT": 1,
+    "TA": 5,
+    "TB": 0,
+    "TT": 10
+  },
+  "retrieval": {
+    "validation": {
+      "n": 2563,
+      "tag": {
+        "hit1": 0.2266874760389328,
+        "mean_cost1": 2.251147985458374,
+        "hit5": 0.3694888949394226,
+        "mean_cost5": 2.4093637466430664
+      },
+      "direct": {
+        "hit1": 0.2902848422527313,
+        "mean_cost1": 2.36462664604187,
+        "hit5": 0.6785017848014832,
+        "mean_cost5": 2.968806743621826
+      },
+      "identical": 833
+    },
+    "test": {
+      "n": 204,
+      "tag": {
+        "hit1": 0.22058823704719543,
+        "mean_cost1": 2.1844770908355713,
+        "hit5": 0.3921568691730499,
+        "mean_cost5": 2.354342460632324
+      },
+      "direct": {
+        "hit1": 0.2696078419685364,
+        "mean_cost1": 2.425571918487549,
+        "hit5": 0.5833333730697632,
+        "mean_cost5": 3.0814013481140137
+      },
+      "identical": 61
+    }
+  },
+  "model": "Muse-Glimmer-1.5-30B-INT4-Q4_K",
+  "weights_sha256": "ded20b3bb3e98b9872a53e6e4c59b4b2e4c77d793c9559ac5c534d415addeb91",
+  "projector_sha256": "7b7ccaf0d05732d42c6c41add16616086cffdf426c7c55b9460db82429da2827",
+  "catalog_sha256": "c19c158c4212d88496718603b41d6552b4de129f6d678c074194bb52c6354449"
+}

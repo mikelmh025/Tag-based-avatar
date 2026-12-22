@@ -10,8 +10,8 @@ from PIL import Image
 from torch.utils.data import Dataset, DataLoader
 from torchvision.transforms.functional import pil_to_tensor
 
-from match import SCHEMA, validate
-from neural import Predictor, loss
+from match import SCHEMA, validate, catalog
+from neural import Predictor, DirectPredictor, distances, loss
 
 
 class Photos(Dataset):
@@ -62,10 +62,17 @@ def normalize(x, augment=False):
     return (x-mean)/std
 
 
+def direct_targets(tags, assets):
+    """Break equal minimum costs in sorted (collection, item) order."""
+    costs = distances(tags[:, None], assets[None]).sum(-1)
+    return (costs <= costs.amin(1, keepdim=True) + 1e-5).long().argmax(1)
+
+
 def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument('train', type=Path)
-    p.add_argument('--out', type=Path, default=Path('runs/nesy'))
+    p.add_argument('--out', type=Path)
+    p.add_argument('--direct', action='store_true', help='Classify sorted catalog IDs instead of tags')
     p.add_argument('--six-level-side', action='store_true')
     p.add_argument('--epochs', type=int, default=8)
     p.add_argument('--batch', type=int, default=64)
@@ -73,12 +80,20 @@ def main():
     p.add_argument('--seed', type=int, default=42)
     p.add_argument('--device', default='cuda')
     args = p.parse_args()
+    args.out = args.out or Path('runs/direct' if args.direct else 'runs/nesy')
     args.out.mkdir(exist_ok=True, parents=True)
     torch.manual_seed(args.seed)
-    net = Predictor(True).to(device=args.device, memory_format=torch.channels_last)
+    if args.direct:
+        assets = torch.tensor([r[2] for r in sorted(catalog())], device=args.device)
+        net = DirectPredictor(len(assets), pretrained=True)
+    else:
+        net = Predictor(True)
+    net.to(device=args.device, memory_format=torch.channels_last)
     opt = torch.optim.AdamW([{'params': net.encoder.parameters(), 'lr': .00008},
                              {'params': net.heads.parameters(), 'lr': .001}], weight_decay=.01)
     x, y = load(args.train, args.six_level_side, args.workers, args.device)
+    if args.direct:
+        y = direct_targets(y, assets)
     print('Loaded', len(y), 'images', flush=True)
     batches = math.ceil(len(x)/args.batch)
     scheduler = torch.optim.lr_scheduler.OneCycleLR(
@@ -93,7 +108,10 @@ def main():
             opt.zero_grad(set_to_none=True)
             with torch.autocast('cuda', dtype=torch.bfloat16, enabled=amp):
                 outputs = net(inputs)
-            objective = loss({k:v.float() for k,v in outputs.items()}, y[ids])
+            if args.direct:
+                objective = torch.nn.functional.cross_entropy(outputs['asset'].float(), y[ids])
+            else:
+                objective = loss({k:v.float() for k,v in outputs.items()}, y[ids])
             objective.backward()
             opt.step()
             scheduler.step()

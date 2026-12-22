@@ -27,6 +27,22 @@ class Predictor(nn.Module):
         return {k: head(features) for k, head in self.heads.items()}
 
 
+class DirectPredictor(Predictor):
+    """Use the same encoder initialization as Predictor, then replace its heads."""
+
+    def __init__(self, classes, pretrained=False):
+        super().__init__(pretrained)
+        self.heads = nn.ModuleDict({'asset': nn.Linear(2048, classes)})
+
+
+def distances(a, b):
+    costs = []
+    for i, (n, weight, ordered) in enumerate(SCHEMA.values()):
+        error = (a[..., i]-b[..., i]).abs()
+        costs.append(weight * (error/(n-1) if ordered else (error != 0).float()))
+    return torch.stack(costs, -1)
+
+
 def loss(outputs, targets):
     terms = []
     for i, (key, (n, _, ordered)) in enumerate(SCHEMA.items()):

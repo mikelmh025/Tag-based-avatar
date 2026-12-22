@@ -36,7 +36,15 @@ We recovered all 2,569 validation files. We excluded five byte-identical trainin
 
 We release the last epoch. Epoch 7 had slightly lower validation distance (2.149). The audit flagged exact file hashes and 32 × 32 RGB thumbnails within two pixel levels RMS of a training image. Similar identities or alternate views can still cross the split.
 
-Hits measure agreement with the reference **tag-based search**. We accept any asset tied for the lowest reference cost in the 517-profile catalog. These are proxy retrieval metrics, distinct from the paper’s human judgments. The 204 original human-study images were held out. [All epoch metrics](results/validation.csv)
+Hits measure agreement with the reference **tag-based search**. We accept any asset tied for the lowest reference cost in the 517-profile catalog. These are proxy retrieval metrics, distinct from the paper’s human judgments. The 204 original study images were held out of training and validation. [All epoch metrics](results/validation.csv)
+
+## Direct classification vs. tag prediction
+
+We retrained a 517-class ResNet-50 on the same photos as the tag model. On the 204 test portraits, Direct retrieved an optimal reference hairstyle more often (26.96% vs. 22.06% at rank one). Tag had lower average mismatch cost (2.184 vs. 2.426). Both measures use the archived tags.
+
+In a local four-way matching test, Muse Glimmer 1.5 recovered 102 Direct and 100 Tag matches. Swapping the candidates changed its preference verdict for 69 of the 143 differing pairs. These automated judgments do not establish a winner.
+
+[Compare retrieval and local Muse Glimmer judgments](results/benchmark.md) · [Run the comparison](compare.py) · [Inspect the judge prompts](local_judge.py)
 
 ## What was recovered
 

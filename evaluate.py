@@ -5,16 +5,8 @@ from pathlib import Path
 
 import torch
 from match import SCHEMA, catalog
-from neural import Predictor, decode
+from neural import Predictor, decode, distances
 from finetune import Photos, load, normalize
-
-
-def distances(a, b):
-    costs = []
-    for i, (n, weight, ordered) in enumerate(SCHEMA.values()):
-        error = (a[..., i]-b[..., i]).abs()
-        costs.append(weight * (error/(n-1) if ordered else (error != 0).float()))
-    return torch.stack(costs, -1)
 
 
 def metrics(pred, truth, assets):
