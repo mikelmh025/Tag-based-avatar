@@ -42,9 +42,9 @@ Hits measure agreement with the reference **tag-based search**. We accept any as
 
 We retrained a 517-class ResNet-50 on the same photos as the tag model. On the 204 test portraits, Direct retrieved an optimal reference hairstyle more often (26.96% vs. 22.06% at rank one). Tag had lower average mismatch cost (2.184 vs. 2.426). Both measures use the archived tags.
 
-In a local four-way matching test, Muse Glimmer 1.5 recovered 102 Direct and 100 Tag matches. Swapping the candidates changed its preference verdict for 69 of the 143 differing pairs. These automated judgments do not establish a winner.
+On the same 204 four-way matching trials, Muse Glimmer 1.5 recovered two more Direct matches and Qwen4 recovered one more Tag match. Swapping the candidates changed each judge’s preference on nearly half the 143 differing pairs. These automated judgments do not establish a winner.
 
-[Compare retrieval and local Muse Glimmer judgments](results/benchmark.md) · [Run the comparison](compare.py) · [Inspect the judge prompts](local_judge.py)
+[Compare retrieval and both local judges](results/benchmark.md) · [Run the comparison](compare.py) · [Inspect the judge prompts](local_judge.py)
 
 ## What was recovered
 

@@ -57,3 +57,20 @@ class DirectTests(unittest.TestCase):
         costs = torch.tensor([[5., 0., 0., 0., 0.]])
         self.assertEqual(summarize(costs, torch.tensor([[2, 3, 0, 4, 1]])),
                          dict(hit1=1, hit5=1, mean_cost1=0, mean_cost5=1))
+
+
+@unittest.skipUnless(find_spec('PIL'), 'requires Pillow')
+class AgreementTests(unittest.TestCase):
+    def test_only_common_decisions(self):
+        from judge_agreement import agreement
+        def rows(*winners):
+            return [dict(index=i, preference=winner, target='ABCD'[i % 4])
+                    for i, winner in enumerate(winners)]
+        a = rows('tag', 'direct', 'tie', 'inconsistent', 'identical')
+        b = rows('tag', 'tag', 'direct', 'direct', 'identical')
+        self.assertEqual(agreement(a, b), dict(both_decisive=2, same_winner=1,
+                                             opposite_winner=1, both_tag=1, both_direct=0))
+        with self.assertRaises(ValueError):
+            agreement(a, b[:-1])
+        with self.assertRaises(ValueError):
+            agreement(a, b[::-1])

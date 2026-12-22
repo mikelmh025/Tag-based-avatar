@@ -1,0 +1,94 @@
+{
+  "first": {
+    "n": 204,
+    "preference": {
+      "tag": 29,
+      "inconsistent": 69,
+      "direct": 35,
+      "identical": 61,
+      "tie": 10
+    },
+    "tag_correct": 100,
+    "tag_positions": {
+      "A": 18,
+      "C": 67,
+      "D": 45,
+      "B": 74
+    },
+    "direct_correct": 102,
+    "direct_positions": {
+      "B": 79,
+      "C": 65,
+      "D": 43,
+      "A": 17
+    },
+    "paired_matching": {
+      "tag_only": 14,
+      "neither": 88,
+      "both": 86,
+      "direct_only": 16
+    },
+    "order_counts": {
+      "AB": 29,
+      "AA": 58,
+      "BA": 35,
+      "TT": 10,
+      "TA": 5,
+      "AT": 4,
+      "BT": 1,
+      "BB": 1
+    },
+    "model": "Muse-Glimmer-1.5-30B-INT4-Q4_K"
+  },
+  "second": {
+    "n": 204,
+    "preference": {
+      "inconsistent": 70,
+      "tag": 32,
+      "direct": 41,
+      "identical": 61
+    },
+    "tag_correct": 121,
+    "tag_positions": {
+      "A": 79,
+      "B": 40,
+      "D": 40,
+      "C": 45
+    },
+    "direct_correct": 120,
+    "direct_positions": {
+      "A": 81,
+      "C": 49,
+      "D": 40,
+      "B": 34
+    },
+    "paired_matching": {
+      "both": 102,
+      "tag_only": 19,
+      "neither": 65,
+      "direct_only": 18
+    },
+    "order_counts": {
+      "AA": 58,
+      "AB": 32,
+      "BA": 41,
+      "TA": 2,
+      "BB": 8,
+      "BT": 1,
+      "AT": 1
+    },
+    "model": "Qwen4-35B-A3B-UD-Q4_K_M",
+    "shard_sha256": [
+      "d37d19099ff3c2eebc58c0bea9e0919fb4a1a4697d61e6081660762489b5f433",
+      "419b93856e79a6f2338160d98d3b6b75042c57786af92c3010405b7b808dc4b4"
+    ],
+    "projector_sha256": "3805de49141d2695d7d399ec67766b9f9d9b5f7b00050c1f3e78b3793be77ac6"
+  },
+  "paired": {
+    "both_decisive": 41,
+    "same_winner": 35,
+    "opposite_winner": 6,
+    "both_tag": 16,
+    "both_direct": 19
+  }
+}

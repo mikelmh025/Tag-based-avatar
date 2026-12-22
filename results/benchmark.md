@@ -19,33 +19,35 @@ The table uses PyTorch 2.3 on RTX 6000 Ada with the default cuDNN TF32 setting. 
 
 ## Local vision-language evaluation
 
-We use [Muse Glimmer 1.5 30B](https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B) with INT4 Q4_K weights and an INT4 vision projector. Each request contains a reference portrait and unlabeled avatar images, with no filenames, method names, reference tags or model scores. Images are padded to 256 × 256 on white. The [prompts](../local_judge.py) direct attention to hairstyle alone. Temperature is zero. These scores describe one automated judge. They cannot establish human preference or reproduce the paper’s human study.
+We use [Muse Glimmer 1.5 30B](https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B) with INT4 Q4_K weights and an INT4 vision projector, plus Qwen4 35B A3B with UD-Q4_K_M weights and an F16 vision projector. Both ran locally on the same GPU model with the same inputs. Each request contains a reference portrait and unlabeled avatar images, with no filenames, method names, reference tags or model scores. Images are padded to 256 × 256 on white. The [prompts](../local_judge.py) direct attention to hairstyle alone. Temperature is zero. These scores describe two automated judges. They cannot establish human preference or reproduce the paper’s human study.
 
 ### Four-way matching
 
-| Method | Correct | Matching rate | Only this method correct |
-| --- | ---: | ---: | ---: |
-| Direct | 102/204 | 50.00% | 16 |
-| Tag | 100/204 | 49.02% | 14 |
+| Judge | Direct | Tag | Both correct | Neither correct |
+| --- | ---: | ---: | ---: | ---: |
+| Muse Glimmer 1.5 | 102/204 (50.00%) | 100/204 (49.02%) | 86 | 88 |
+| Qwen4 | 120/204 (58.82%) | 121/204 (59.31%) | 102 | 65 |
 
-The judge recovered both targets on 86 photos and neither on 88. The two-photo difference provides little evidence of a visual advantage. The judge picked the middle positions B or C on 141 Tag trials and 144 Direct trials, despite balanced target placement.
+The ranking flips between judges by just one or two photos. Muse often chose the middle positions B or C (141 Tag trials and 144 Direct trials). Qwen4 picked A on 79 Tag trials and 81 Direct trials. Each position was correct exactly 51 times.
 
-The judge selects the closest of four hairstyles. Each model contributes its top result in a separate trial with the same three distractors and target position. Distractors are sampled from the gallery excluding both predictions. The rows are shuffled with seed 42 and each position is correct on exactly 51 of the 204 trials. Identical predictions reuse the same answer. Uniform guessing gives 25% in expectation. Random distractors can be easy and results can depend on rendering style.
+Each judge selects the closest of four hairstyles. Each model contributes its top result in a separate trial with the same three distractors and target position. Distractors are sampled from the gallery excluding both predictions. The rows are shuffled with seed 42. Identical predictions reuse the same answer. Uniform guessing gives 25% in expectation. Random distractors can be easy and results can depend on rendering style.
 
 ### Paired preference
 
 For the 143 different predictions, the judge sees both candidates twice, once in each order. A win requires the same hairstyle to be chosen both times. Two explicit ties count as a tie. All other outcomes count as inconsistent. The other 61 photos have identical predictions and require no preference vote.
 
-| Outcome after swapping | Photos |
-| --- | ---: |
-| Direct | 35 |
-| Tag | 29 |
-| Explicit tie twice | 10 |
-| Inconsistent | 69 |
+| Outcome after swapping | Muse Glimmer 1.5 | Qwen4 |
+| --- | ---: | ---: |
+| Direct | 35 | 41 |
+| Tag | 29 | 32 |
+| Explicit tie twice | 10 | 0 |
+| Inconsistent | 69 | 70 |
 
-**Order changed the verdict on 69 of 143 pairs (48.3%).** Muse picked the first option twice on 58 pairs and the second twice on just one. This sensitivity makes a single-order preference rate misleading. We draw no winner from these votes.
+**Order changed the verdict on 48.3% of pairs for Muse and 49.0% for Qwen4.** Each chose the first option twice on 58 pairs. Muse chose the second twice on one pair, Qwen4 on eight. A single presentation order would give misleading preference rates.
 
-[Aggregate results and model checksums](muse.json) include the order counts. In each two-letter key, the first vote shows Tag first, the second shows Direct first. A and B denote the first and second candidates, T denotes a tie. We used two local workers with separate servers on identical GPU models, retaining shuffled indices 0–119 from one and 120–203 from the other. Every photo contributes once.
+Only **41 of 143** pairs produced a stable winner from both judges. They agreed on 35 (19 Direct and 16 Tag) and disagreed on six. The 35 agreements cover a small subset of the comparisons. The results provide little basis for declaring an overall winner.
+
+[Paired results](judges.json) include the order counts. In each two-letter key, the first vote shows Tag first, the second shows Direct first. A and B denote the first and second candidates, T denotes a tie. For [Muse](muse.json) we used two local workers with separate servers on identical GPU models, retaining shuffled indices 0–119 from one and 120–203 from the other. Qwen4 evaluated the same shuffled rows on a single server. Every photo contributes once per judge.
 
 ## Reproduce locally
 
@@ -76,3 +78,21 @@ From a second terminal on the same machine, run the judge. It connects only to I
 ```bash
 python local_judge.py runs/test-pairs.csv gallery --workers 4 --out runs/muse-204.jsonl
 ```
+
+### Repeat with Qwen4
+
+Use the same pairs file, row order, gallery and judge script for both servers. Keep the second GGUF shard alongside the first. Run the client commands in a separate terminal.
+
+```bash
+llama-server -m Qwen4-35B-A3B-UD-Q4_K_M-00001-of-00002.gguf \
+  --mmproj mmproj-F16.gguf --host 127.0.0.1 --port 39253 -a qwen4-35b-a3b \
+  -ngl 99 -c 32768 -np 4 --reasoning off --jinja --no-webui --no-warmup -t 6
+```
+
+```bash
+python local_judge.py runs/test-pairs.csv gallery --workers 4 --port 39253 \
+  --model qwen4-35b-a3b --out runs/qwen-204.jsonl
+python judge_agreement.py runs/muse-204.jsonl runs/qwen-204.jsonl
+```
+
+The comparison checks row indices, target positions and the identical-prediction mask. The logs contain no image IDs, so they cannot detect arbitrary substitutions of portraits. Only compare runs generated from the same inputs.
