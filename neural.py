@@ -43,6 +43,17 @@ def decode(outputs):
                         for k, (n, _, ordered) in SCHEMA.items()], 1)
 
 
+def load_model(checkpoint, device="cpu"):
+    model = Predictor()
+    if Path(checkpoint).suffix == ".safetensors":
+        from safetensors.torch import load_file
+        state = load_file(str(checkpoint))
+    else:
+        state = torch.load(checkpoint, map_location="cpu", weights_only=True)
+    model.load_state_dict(state)
+    return model.to(device).eval()
+
+
 def image(path, training):
     aug = [transforms.ColorJitter(.1, .1, .1), transforms.RandomRotation(5)] if training else []
     transform = transforms.Compose([transforms.Resize((224, 224)), *aug, transforms.ToTensor(),
@@ -77,8 +88,10 @@ def main():
     p.add_argument("--device", default="cuda" if torch.cuda.is_available() else "cpu")
     args = p.parse_args()
     torch.manual_seed(0)
-    net = Predictor(bool(args.train) and not args.scratch).to(args.device)
     if args.train:
+        if args.checkpoint.suffix == ".safetensors":
+            p.error("Use a .pt training checkpoint and export it separately.")
+        net = Predictor(not args.scratch).to(args.device)
         loader = DataLoader(Images(args.train), batch_size=args.batch, shuffle=True)
         opt = torch.optim.Adam(net.parameters(), lr=.001)
         for epoch in range(args.epochs):
@@ -92,8 +105,7 @@ def main():
             print(epoch+1, total/len(loader.dataset))
             torch.save(net.state_dict(), args.checkpoint)
     else:
-        net.load_state_dict(torch.load(args.checkpoint, map_location=args.device, weights_only=True))
-        net.eval()
+        net = load_model(args.checkpoint, args.device)
         with torch.no_grad():
             query = decode(net(image(args.predict, False)[None].to(args.device)))[0].tolist()
         print(dict(zip(SCHEMA, query)))
