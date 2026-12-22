@@ -17,7 +17,9 @@ The original 204 test photos were kept out of fitting and checkpoint selection. 
 
 The table uses PyTorch 2.3 on RTX 6000 Ada with the default cuDNN TF32 setting. Two CUDA passes produced identical test pairs. Recomputing on CPU changed 2 of 204 Tag choices and 3 of 204 Direct choices. The judge always sees the original CUDA choices.
 
-## Local vision-language evaluation
+## Exploratory evaluation with local vision-language models
+
+The two judges were sensitive to presentation order. On nearly half of the 143 pairs with different predictions, swapping the options changed the verdict. We report these trials separately from the original paper’s human evaluation.
 
 We use [Muse Glimmer 1.5 30B](https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B) with INT4 Q4_K weights and an INT4 vision projector, plus Qwen4 35B A3B with UD-Q4_K_M weights and an F16 vision projector. Both ran locally on the same GPU model with the same inputs. Each request contains a reference portrait and unlabeled avatar images, with no filenames, method names, reference tags or model scores. Images are padded to 256 × 256 on white. The [prompts](../local_judge.py) direct attention to hairstyle alone. Temperature is zero. These scores describe two automated judges. They cannot establish human preference or reproduce the paper’s human study.
 
